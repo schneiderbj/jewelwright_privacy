@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jewelwright – Datenschutz &amp; Kontolöschung / Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071233;
+      --card: #102458;
+      --gold: #ffd54f;
+      --text: #eef5ff;
+      --muted: #bfd6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #183a8a 0%, var(--bg) 68%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .lang-btns { display: flex; gap: 8px; }
+    button {
+      border: 2px solid var(--gold);
+      background: #173882;
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    button.active {
+      background: #2cb81f;
+      border-color: #d9ffd4;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid rgba(255, 213, 79, 0.55);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    h1, h2 { color: var(--gold); margin-top: 0; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.15rem; margin-top: 18px; }
+    p, li { color: var(--muted); }
+    strong { color: #fff; }
+    code {
+      background: rgba(0,0,0,0.3);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--gold);
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <strong style="font-size:1.1rem;color:#ffd54f;">Jewelwright – Royal Block Puzzle</strong>
+      <div class="lang-btns">
+        <button id="btn-de" class="active" onclick="setLang('de')">Deutsch</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+
+    <!-- DEUTSCH -->
+    <div id="lang-de">
+      <div class="card">
+        <h1>Datenschutzerklärung</h1>
+        <p>Stand: Dezember 2026</p>
+        <p>Der Schutz deiner persönlichen Daten ist uns wichtig. Jewelwright speichert nur die Daten, die für das Spiel, die Cloud-Sicherung und optionale Käufe technisch nötig sind.</p>
+
+        <h2>1. Verantwortliche Stelle</h2>
+        <p>Entwickler / Ansprechpartner: <strong>Björn Schneider</strong><br />
+        Kontakt über GitHub: <a href="https://github.com/schneiderbj/jewelwright_privacy/issues" style="color:#ffd54f;">github.com/schneiderbj/jewelwright_privacy</a></p>
+
+        <h2>2. Welche Daten werden verarbeitet?</h2>
+        <ul>
+          <li><strong>Lokaler &amp; Cloud-Spielstand:</strong> Aktuelles Level, Gold, Booster, Kronen, Palast-Fortschritt und Highscore (gespeichert lokal sowie in Google Firebase Firestore unter einer zufälligen User-ID).</li>
+          <li><strong>Anmeldung (Anonym &amp; optional Google-Konto):</strong> Beim ersten Start wird automatisch ein anonymes Firebase-Konto erstellt. Optional kannst du dein Google-Konto verknüpfen, um deinen Fortschritt auf mehreren Geräten zu sichern.</li>
+          <li><strong>Spielername &amp; Rangliste:</strong> Dein gewählter Anzeigename und dein Endlos-Highscore sind für andere Spieler in der Rangliste sichtbar.</li>
+          <li><strong>Freunde-Einladungen:</strong> Ein persönlicher Einladungs-Code sowie die Anzahl eingelöster Einladungen.</li>
+          <li><strong>In-App-Käufe (Google Play Billing):</strong> Zahlungen werden direkt über Google Play abgewickelt. Wir speichern keine Kreditkarten- oder Bankdaten.</li>
+        </ul>
+
+        <h2>3. Datenweitergabe &amp; Werbung</h2>
+        <p>Es findet <strong>kein Verkauf</strong> deiner Daten an Dritte statt. Zur technischen Bereitstellung nutzen wir Google Firebase (Authentication &amp; Firestore) sowie Google Play Billing.</p>
+      </div>
+
+      <div class="card" id="account-deletion">
+        <h1>Konto &amp; Daten löschen</h1>
+        <p>Du kannst dein Konto und alle zugehörigen Daten jederzeit vollständig und unwiderruflich löschen:</p>
+        <ol>
+          <li>Öffne <strong>Jewelwright</strong> auf deinem Gerät.</li>
+          <li>Tippe oben rechts (oder im Startmenü unten rechts) auf das <strong>Zahnrad-Symbol (Einstellungen)</strong>.</li>
+          <li>Tippe ganz unten auf <strong>„Konto &amp; Daten löschen“</strong> und bestätige mit <strong>„Ja, löschen“</strong>.</li>
+        </ol>
+        <p>Dabei werden sofort folgende Daten gelöscht:</p>
+        <ul>
+          <li>Dein Firebase-Authentifizierungskonto (inkl. Google-Verknüpfung)</li>
+          <li>Dein Cloud-Spielstand in Firestore (<code>users/{uid}</code>)</li>
+          <li>Dein Eintrag in der öffentlichen Rangliste (<code>leaderboard/{uid}</code>)</li>
+          <li>Alle lokal gespeicherten Spielstände auf dem Gerät</li>
+        </ul>
+        <p>Alternativ kannst du eine Löschung auch ohne App direkt über ein Ticket unter <a href="https://github.com/schneiderbj/jewelwright_privacy/issues" style="color:#ffd54f;">github.com/schneiderbj/jewelwright_privacy/issues</a> unter Angabe deines Spielernamens anfragen.</p>
+      </div>
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="lang-en" class="hidden">
+      <div class="card">
+        <h1>Privacy Policy</h1>
+        <p>Effective Date: December 2026</p>
+        <p>Your privacy matters to us. Jewelwright only processes data strictly required for gameplay, cloud synchronization, and optional in-app purchases.</p>
+
+        <h2>1. Data Controller</h2>
+        <p>Developer / Contact: <strong>Björn Schneider</strong><br />
+        Contact via GitHub: <a href="https://github.com/schneiderbj/jewelwright_privacy/issues" style="color:#ffd54f;">github.com/schneiderbj/jewelwright_privacy</a></p>
+
+        <h2>2. Data We Process</h2>
+        <ul>
+          <li><strong>Game Progress (Local &amp; Cloud):</strong> Current level, gold balance, boosters, crowns, palace progress, and high scores (stored locally and in Google Firebase Firestore under a unique user ID).</li>
+          <li><strong>Authentication (Anonymous &amp; Optional Google Sign-In):</strong> An anonymous Firebase user ID is created automatically on first launch. You can optionally link your Google account to sync progress across devices.</li>
+          <li><strong>Player Name &amp; Leaderboard:</strong> Your chosen display name and Endless Mode high score are visible on the public leaderboard.</li>
+          <li><strong>Friend Invites:</strong> Your personal invite code and invite redemption count.</li>
+          <li><strong>In-App Purchases (Google Play Billing):</strong> All payments are processed securely by Google Play. We never store credit card or banking details.</li>
+        </ul>
+
+        <h2>3. Data Sharing</h2>
+        <p>We <strong>never sell</strong> your personal data. We use Google Firebase (Authentication &amp; Firestore) and Google Play Billing strictly to operate the game.</p>
+      </div>
+
+      <div class="card" id="account-deletion-en">
+        <h1>Delete Account &amp; Data</h1>
+        <p>You can permanently delete your account and all associated data at any time:</p>
+        <ol>
+          <li>Open <strong>Jewelwright</strong> on your device.</li>
+          <li>Tap the <strong>Gear icon (Settings)</strong>.</li>
+          <li>Scroll down, tap <strong>“Delete Account &amp; Data”</strong>, and confirm with <strong>“Yes, delete”</strong>.</li>
+        </ol>
+        <p>This immediately deletes:</p>
+        <ul>
+          <li>Your Firebase Authentication account (including Google link)</li>
+          <li>Your cloud save in Firestore (<code>users/{uid}</code>)</li>
+          <li>Your public leaderboard entry (<code>leaderboard/{uid}</code>)</li>
+          <li>All local game data on your device</li>
+        </ul>
+        <p>Alternatively, you can request deletion via <a href="https://github.com/schneiderbj/jewelwright_privacy/issues" style="color:#ffd54f;">github.com/schneiderbj/jewelwright_privacy/issues</a> by providing your player name.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setLang(l) {
+      document.getElementById('lang-de').classList.toggle('hidden', l !== 'de');
+      document.getElementById('lang-en').classList.toggle('hidden', l !== 'en');
+      document.getElementById('btn-de').classList.toggle('active', l === 'de');
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+    }
+  </script>
+</body>
+</html>
